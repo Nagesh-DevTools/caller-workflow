@@ -1,0 +1,21 @@
+name: Test Reusable Logic
+
+on:
+  workflow_dispatch: # This adds a "Run" button so you can test manually
+
+jobs:
+  # This job "calls" the logic from your first repo
+  trigger-reusable:
+    uses: Nagesh-Devtools/re-use/.github/workflows/reusable-template.yml@main
+    with:
+      username: "GitHub-Learner"
+    secrets:
+      AUTH_TOKEN: ${{ secrets.MY_SECRET_TOKEN }}
+
+  # This job waits for the first one to finish and prints the result
+  show-result:
+    needs: trigger-reusable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Output from Reusable
+        run: echo "The status received was ${{ needs.trigger-reusable.outputs.status_msg }}"
